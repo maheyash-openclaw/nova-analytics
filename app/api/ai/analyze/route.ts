@@ -101,15 +101,15 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Generate AI analysis using Kimi K2.5 (via NV NIM)
+// Generate AI analysis using Kimi K2.5 (via NVIDIA NIM)
 async function generateAIAnalysis(
   symbol: string,
   stockData: { price: number | null; name: string; [key: string]: unknown },
   priceHistory: { timestamps: string[]; prices: number[] },
   type: string
 ) {
-  const API_KEY = process.env.MOONSHOT_API_KEY || process.env.NVIDIA_API_KEY
-  const BASE_URL = process.env.MOONSHOT_BASE_URL || 'https://integrate.api.nvidia.com/v1'
+  const API_KEY = process.env.NVIDIA_API_KEY
+  const BASE_URL = 'https://integrate.api.nvidia.com/v1'
   
   const prompt = buildPrompt(symbol, stockData, priceHistory, type)
   
